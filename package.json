@@ -1,0 +1,26 @@
+{
+  "name": "keel-test-deploy-button",
+  "version": "1.0.0",
+  "description": "D1, KV and secret discovery fixture for Keel and Deploy to Cloudflare.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "wrangler dev",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "deploy": "npm run db:migrate && wrangler deploy"
+  },
+  "devDependencies": { "typescript": "5.9.3", "wrangler": "4.170.0" },
+  "cloudflare": {
+    "bindings": {
+      "DB": { "description": "D1 database storing test visits; migrations use the DB binding name." },
+      "CACHE": { "description": "KV namespace storing the last visit, for Keel resource and data inspection." },
+      "GREETING": { "description": "Public greeting exposed by the API; change this in Keel app settings." },
+      "APP_SECRET": { "description": "Choose a random secret. Send it as a Bearer credential when recording a test visit. Never use a Cloudflare token." }
+    }
+  }
+}

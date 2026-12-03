@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keel-test-deploy-button",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-30",
+  "observability": { "enabled": true },
+  "vars": { "GREETING": "Hello from the Deploy button test" },
+  // Wrangler provisions these on deploy. Never commit account or resource IDs.
+  "d1_databases": [{ "binding": "DB", "database_name": "keel-test-deploy-button-db", "migrations_dir": "migrations" }],
+  "kv_namespaces": [{ "binding": "CACHE" }]
+}

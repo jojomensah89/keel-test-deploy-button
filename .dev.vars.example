@@ -1,0 +1,2 @@
+# Required: choose a random secret for authenticated test writes; never a Cloudflare token.
+APP_SECRET=
